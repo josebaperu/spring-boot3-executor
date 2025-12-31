@@ -1,16 +1,27 @@
 package com.example.demoExec.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 @Entity
 @Data
+@Table(name = "mailQueue")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class MailQueue {
     @Id
-    Long id;
-    String name;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Getter
+    @Setter
+    private String email;
+    @Getter
+    @Setter
+    private String path;
+    @Getter
+    @Setter
+    private String state;
 }
